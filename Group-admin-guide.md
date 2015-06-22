@@ -10,7 +10,7 @@ To get started, you first need a GitHub repo to store your data. As an example, 
 
 Next, you need to make directories for each of the various types of data, namely 'groups', 'people', 'relationshipTypes' and 'roleTypes'.
 
-Now, we need to enter our data as YAML files within one of these directories based on the type of data. Here's what each type of data looks like:
+Now, we need to enter our data as YAML files within one of these directories based on the type of data. The name of the file (including the type directory name and minus the '.yml' extension) will be the '@id' of the object, which you can reference in other objects. Here's what each type of data looks like:
 
 ### RoleType
 
