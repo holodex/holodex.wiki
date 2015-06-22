@@ -1,6 +1,6 @@
 Hey there, so you want to be an admin for your group on Holodex? great! :smile: 
 
-_This guide is a work in progress, things will change as the app improves_
+_This guide is a work in progress, things will change as the app improves. If something is confusing, please [let us know](https://github.com/open-app/holodex/issues) and we'll help you out._
 
 ## Managing your group's data
 
