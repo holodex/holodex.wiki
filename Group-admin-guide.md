@@ -1,21 +1,90 @@
-hey there, so you want to be an admin for your group on Holodex? great!
+Hey there, so you want to be an admin for your group on Holodex? great! :smile: 
 
-_this guide is a work in progress, things will change as the app improves_
+_This guide is a work in progress, things will change as the app improves_
 
-## data
+## Managing your group's data
 
 Holodex data is currently stored in flat directories of YAML files.
 
-to get started, you first need a GitHub repo to store your data. [here](https://github.com/holodex/enspiral-data) is an example of one such repo.
+To get started, you first need a GitHub repo to store your data. As an example, check out [holodex/enspiral-data](https://github.com/holodex/enspiral-data).
 
-next, you need to make directories for each of the various types of data, namely 'groups', 'people', 'relationshipTypes' and 'roleTypes'.
+Next, you need to make directories for each of the various types of data, namely 'groups', 'people', 'relationshipTypes' and 'roleTypes'.
 
-now, here's what each type of data looks like:
+Now, we need to enter our data as YAML files within one of these directories based on the type of data. Here's what each type of data looks like:
 
 ### RoleType
 
+```yml
+'@type': RoleType
+id: roleTypes/desk-collector
+name: Desk Collector
+pluralName: Desk Collectors
+label: "{desk-collector} is a Desk Collector."
+```
+
 ### RelationshipType
+
+```yml
+'@type': RelationshipType
+name: membership
+pluralName: memberships
+description: A member is part of a group
+roleTypes:
+  - '@type': RoleType
+    id: roleTypes/member
+    name: member
+    pluralName: members
+    relationshipType: relationshipTypes/membership
+    label: "{member} is a member of {group}"
+  - '@type': RoleType
+    id: roleTypes/group
+    name: group
+    pluralName: groups
+    relationshipType: relationshipTypes/membership
+    label: "{group} has member {member}"
+```
 
 ### Person
 
+```yml
+'@type': Person
+name: Mikey
+image: http://gravatar.com/avatar/22ee24b84d0a2a9446fc9c0fe0652c46?s=512&d=identicon
+relationships:
+  - '@type': Relationship
+    type: relationshipTypes/membership
+    roles:
+      - '@type': Role
+        type: roleTypes/member
+        agent: people/mikey
+      - '@type': Role
+        type: roleTypes/group
+        agent: groups/enspiral-craftworks
+  - '@type': Relationship
+    type: relationshipTypes/mentorship
+    roles:
+      - '@type': Role
+        type: roleTypes/mentee
+        agent: people/mikey
+      - '@type': Role
+        type: roleTypes/mentor
+        agent: people/simon
+```
+
 ### Group
+
+```yml
+'@type': Group
+name: Enspiral Craftworks
+image: http://i.imgur.com/ErXtiQw.png
+relationships:
+  - '@type': Relationship
+    type: relationshipTypes/set
+    roles:
+      - '@type': Role
+        type: roleTypes/subgroup
+        agent: groups/enspiral-craftworks
+      - '@type': Role
+        type: roleTypes/parent-group
+        agent: groups/enspiral-services
+```
