@@ -98,8 +98,9 @@ A holodex instance is a git repo of:
 (id, name, ...)
 
 ```csv
-mikey, Mikey Williams
-simon, Simon Tegg
+id,name
+mikey,Mikey Williams
+simon,Simon Tegg
 ```
 
 ### `data/groups.csv`
@@ -107,9 +108,10 @@ simon, Simon Tegg
 (id, name, ...)
 
 ```csv
-foundation, Enspiral Foundation
-services, Enspiral Services
-craftworks, Enspiral Craftworks
+id,name
+foundation,Enspiral Foundation
+services,Enspiral Services
+craftworks,Enspiral Craftworks
 ```
 
 ### `data/roleTypes.csv`
@@ -117,11 +119,11 @@ craftworks, Enspiral Craftworks
 (id, description)
 
 ```csv
-id, description
-membership, A member may belong to group where the group includes the member.
-mentorship, A mentor mentors a mentee.
-stewardship, A steward stewards a stewardee.
-set, A group may be a parent (superset) or child (subset) of another group.
+id,description
+membership,A member may belong to group where the group includes the member.
+mentorship,A mentor mentors a mentee.
+stewardship,A steward stewards a stewardee.
+set,A group may be a parent (superset) or child (subset) of another group.
 ```
 
 ### `data/roles.csv`
@@ -129,31 +131,54 @@ set, A group may be a parent (superset) or child (subset) of another group.
 (context, roleType, agent)
 
 ```tsv
-context	role	agent
-enspiral	admin	mikey
-craftworks	treasurer	mikey
-craftworks	treasurer	simon
+context,role,agent
+enspiral,admin,mikey
+craftworks,treasurer,mikey
+craftworks,treasurer,simon
 ```
 
 ### `data/relationshipTypes.csv`
 
 (id, label, relationshipType)
 
+```csv
+id,label,relationshipType
+member,People in {target},membership
+group,Groups that include {target},membership
+mentor,People that mentor {target},mentorship
+mentee,People that {source} mentors,mentorship
+steward,People that steward {target},stewardship
+stewardee,People that {source} stewards,stewardship
+subgroup,Groups that are subgroups of {target},set
+parent-group,Groups that are parents of {target},set
+```
+
 ### `data/relationships.csv`
 
 (context, source, link, target)
 
 ```csv
-, services, is-subgroup-of, foundation
-, craftworks, is-subgroup-of, services
-, craftworks, has-member, mikey
-, craftworks, has-member, simon
-craftworks, mikey, stewards, simon
+context,source,link,target
+,services,is-subgroup-of,foundation
+,craftworks,is-subgroup-of,services
+,craftworks,has-member,mikey
+,craftworks,has-member,simon
+craftworks,mikey,stewards,simon
 ```
 
 ### `data/linkTypes.csv`
 
 (id, relationshipType, source, target, label)
+
+```csv
+id,relationshipType,source,target,label
+is-member-of,membership,member,group,{source} belongs to {target}
+has-member,membership,group,member,{source} includes {target}
+mentors,mentorship,mentor,mentee,{source} mentors {target}
+stewards,stewardship,steward,stewardee,{source} stewards {target}
+is-subgroup-of,membership,subgroup,parent-group,{source} is child of {target}
+is-parent-of,membership,parent-group,subgroup,{source} is parent of {target}
+```
 
 ### `config/production.js`
 
