@@ -93,15 +93,68 @@ relationships:
 
 A holodex instance is a git repo of:
 
-- `.csv` files in 'data' dir
-  - [ ] people
-  - [ ] groups
-  - [ ] roleTypes
-  - [ ] roles
-  - [ ] relationshipTypes
-  - [ ] relationships
-  - [ ] linkTypes
-- `.js` files in 'config' dir
-- holodex installed as a 'start' script in `package.json`
-- dokku installed as a 'deploy' script in `package.json`
+### `data/people.csv`
 
+(id, name, ...)
+
+```csv
+mikey, Mikey Williams
+simon, Simon Tegg
+```
+
+### `data/groups.csv`
+
+(id, name, ...)
+
+```csv
+foundation, Enspiral Foundation
+services, Enspiral Services
+craftworks, Enspiral Craftworks
+```
+
+### `data/roleTypes.csv`
+
+(id, description)
+
+```csv
+```
+
+### `data/roles.csv`
+
+(context, roleType, agent)
+
+### `data/relationshipTypes.csv`
+
+(id, label, relationshipType)
+
+### `data/relationships.csv`
+
+(context, source, link, target)
+
+```csv
+, services, is-subgroup-of, foundation
+, craftworks, is-subgroup-of, services
+, craftworks, has-member, mikey
+, craftworks, has-member, simon
+craftworks, mikey, stewards, simon
+```
+
+### `data/linkTypes.csv`
+
+(id, relationshipType, source, target, label)
+
+### `config/production.js`
+
+### `package.json
+
+```json
+{
+  "scripts": {
+    "start": "holodex",
+    "deploy": "dokku ..."
+  },
+  "dependencies": {
+    "holodex": "*"
+  }
+}
+```
