@@ -117,16 +117,23 @@ craftworks, Enspiral Craftworks
 (id, description)
 
 ```csv
-id,description
-membership,A member may belong to group where the group includes the member.
-mentorship,A mentor mentors a mentee.
-stewardship,A steward stewards a stewardee.
-set,A group may be a parent (superset) or child (subset) of another group.
+id, description
+membership, A member may belong to group where the group includes the member.
+mentorship, A mentor mentors a mentee.
+stewardship, A steward stewards a stewardee.
+set, A group may be a parent (superset) or child (subset) of another group.
 ```
 
 ### `data/roles.csv`
 
 (context, roleType, agent)
+
+```tsv
+context	role	agent
+enspiral	admin	mikey
+craftworks	treasurer	mikey
+craftworks	treasurer	simon
+```
 
 ### `data/relationshipTypes.csv`
 
