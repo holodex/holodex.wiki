@@ -91,7 +91,13 @@ relationships:
 
 ## Maintaining your group instance (dream)
 
-A holodex instance is a git repo of:
+A holodex instance is a git repo of files deployed with dokku.
+
+To get started, you first need a GitHub repo to store your instance. As an example, check out [holodex/enspiral-data](https://github.com/holodex/holodex.enspiral.info).
+
+Next, you need to assemble your data.
+
+We need to enter our data as CSV files within the 'data' directory based on the type of data. The name of the file (including the 'data' directory name and minus the '.csv' extension) will be the '@type' of the object, which becomes part of the `@id` you can reference in other objects. Here's what each type of data looks like:
 
 ### `data/people.csv`
 
@@ -180,7 +186,11 @@ is-subgroup-of,membership,subgroup,parent-group,{source} is child of {target}
 is-parent-of,membership,parent-group,subgroup,{source} is parent of {target}
 ```
 
+then the config...
+
 ### `config/production.js`
+
+finally a package.json to make it fly.
 
 ### `package.json
 
