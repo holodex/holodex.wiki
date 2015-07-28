@@ -2,7 +2,7 @@ Hey there, so you want to be an admin for your group on Holodex? great! :smile:
 
 _This guide is a work in progress, things will change as the app improves. If something is confusing, please [let us know](https://github.com/open-app/holodex/issues) and we'll help you out._
 
-## Managing your group's data
+## Managing your group's data (old .yml way)
 
 Holodex data is currently stored in flat directories of YAML files.
 
@@ -88,3 +88,20 @@ relationships:
         type: roleTypes/parent-group
         agent: groups/enspiral-services
 ```
+
+## Maintaining your group instance (dream)
+
+A holodex instance is a git repo of:
+
+- `.csv` files in 'data' dir
+  - [ ] people
+  - [ ] groups
+  - [ ] roleTypes
+  - [ ] roles
+  - [ ] relationshipTypes
+  - [ ] relationships
+  - [ ] linkTypes
+- `.js` files in 'config' dir
+- holodex installed as a 'start' script in `package.json`
+- dokku installed as a 'deploy' script in `package.json`
+
