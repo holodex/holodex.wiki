@@ -190,9 +190,9 @@ then the config...
 
 ### `config/production.js`
 
-finally a package.json to make it fly.
+finally a `package.json` to make it fly.
 
-### `package.json
+### `package.json`
 
 ```json
 {
