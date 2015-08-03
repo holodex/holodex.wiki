@@ -97,7 +97,7 @@ To get started, you first need a GitHub repo to store your instance. As an examp
 
 Next, you need to assemble your data.
 
-We need to enter our data as CSV files within the 'data' directory based on the type of data. The name of the file (including the 'data' directory name and minus the '.csv' extension) will be the '@type' of the object, which becomes part of the `@id` you can reference in other objects. Here's what each type of data looks like:
+We need to enter our data as `.csv` files within the 'data' directory based on the type of data. The name of the file (`data/*.csv`) is a collection which corresponds to a `type` of data. Here's what each collection of data looks like:
 
 ### `data/people.csv`
 
